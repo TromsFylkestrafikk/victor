@@ -815,8 +815,29 @@ end
 -- ==========================================================
 -- Common functions
 
+
+-- POI HELPERS
+-- helper to only report true if key has an none empty value.
+-- Here string.empty and only whitespace ("     ") counts as empty
+local function KeyHasValue(key)
+	local val = Find(key)
+	return val ~= nil and val:match("%S") ~= nil
+end
+
+local function POIHasNames()
+	if KeyHasValue("name") then return true end
+	if preferred_language and KeyHasValue("name:" .. preferred_language) then return true end
+	for _, lang in ipairs(additional_languages) do
+		if KeyHasValue("name:"..lang) then return true end
+	end
+	return false
+end
+
 -- Write a way centroid to POI layer
 function WritePOI(class,subclass,rank)
+	-- dont write nameless POIs
+	if not POIHasNames() then return end
+
 	local layer = "poi"
 	if rank>4 then layer="poi_detail" end
 	LayerAsCentroid(layer)
