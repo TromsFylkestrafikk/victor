@@ -319,6 +319,8 @@ poiClassRanks   = { hospital=1, railway=2, bus=3, attraction=4, harbor=5, colleg
 					park=13, library=14, police=15, post=16, golf=17, shop=18, grocery=19,
 					fast_food=20, clothing_store=21, bar=22 }
 
+-- POI classification priority, such that POIs with multiple
+-- classifications __always__ use the same classification
 poiPriority = {
     aerialway = 100,
     amenity   = 90,
