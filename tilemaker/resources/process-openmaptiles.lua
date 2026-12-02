@@ -318,6 +318,22 @@ poiClassRanks   = { hospital=1, railway=2, bus=3, attraction=4, harbor=5, colleg
 					school=7, stadium=8, zoo=9, town_hall=10, campsite=11, cemetery=12,
 					park=13, library=14, police=15, post=16, golf=17, shop=18, grocery=19,
 					fast_food=20, clothing_store=21, bar=22 }
+
+poiPriority = {
+    aerialway = 100,
+    amenity   = 90,
+    barrier   = 80,
+    building  = 70,
+    historic  = 60,
+    landuse   = 50,
+    leisure   = 40,
+    railway   = 30,
+    shop      = 20,
+    sport     = 10,
+    tourism   = 5,
+    waterway  = 0,
+}
+
 waterClasses    = Set { "river", "riverbank", "stream", "canal", "drain", "ditch", "dock" }
 waterwayClasses = Set { "stream", "river", "canal", "drain", "ditch" }
 
@@ -941,30 +957,49 @@ end
 
 -- Calculate POIs (typically rank 1-4 go to 'poi' z12-14, rank 5+ to 'poi_detail' z14)
 -- returns rank, class, subclass
+
 function GetPOIRank()
-	local k,list,v,class,rank
+    local bestPriority = -1
+    local bestKey, bestValue
 
-	-- Can we find the tag?
-	for k,list in pairs(poiTags) do
-		if list[Find(k)] then
-			v = Find(k)	-- k/v are the OSM tag pair
-			class = poiClasses[v] or k
-			rank  = poiClassRanks[class] or 25
-			subclassKey = poiSubClasses[v]
-			if subclassKey then
-				class = v
-				v = Find(subclassKey)
-			end
-			return rank, class, v
-		end
-	end
+    -- Find the highest-priority matching OSM tag
+    for key, list in pairs(poiTags) do
+        local value = Find(key)
 
-	-- Catch-all for shops
-	local shop = Find("shop")
-	if shop~="" then return poiClassRanks['shop'], "shop", shop end
+        if list[value] then
+            local priority = poiPriority[key] or 0
 
-	-- Nothing found
-	return nil,nil,nil
+            if priority > bestPriority then
+                bestPriority = priority
+                bestKey = key
+                bestValue = value
+            end
+        end
+    end
+
+    -- Catch-all for shops not explicitly listed in poiTags
+    local shop = Find("shop")
+    if shop ~= "" and bestKey == nil then
+        bestKey = "shop"
+        bestValue = shop
+    end
+
+    -- Nothing found
+    if bestKey == nil then
+        return nil, nil, nil
+    end
+
+    -- Resolve class and subclass as before
+    local class = poiClasses[bestValue] or bestKey
+    local rank = poiClassRanks[class] or 25
+    local subclass = poiSubClasses[bestValue]
+
+    if subclass then
+        class = bestValue
+        subclass = Find(subclass)
+    end
+
+    return rank, class, subclass or bestValue
 end
 
 function SetBuildingHeightAttributes()
