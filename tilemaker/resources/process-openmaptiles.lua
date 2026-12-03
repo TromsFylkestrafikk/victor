@@ -54,7 +54,7 @@ unpavedValues = Set { "unpaved", "compacted", "dirt", "earth", "fine_gravel", "g
 
 -- Process node tags
 
-node_keys = { "addr:housenumber","aerialway","aeroway","amenity","barrier","highway","historic","leisure","natural","office","place","railway","shop","sport","tourism","waterway" }
+node_keys = { "addr:housenumber","aerialway","aeroway","amenity","barrier","highway","historic","leisure", "man_made", "natural","office","place","railway","shop","sport","tourism","waterway" }
 
 -- Get admin level which the place node is capital of.
 -- Returns nil in case of invalid capital and for places which are not capitals.
@@ -269,26 +269,26 @@ landcoverKeys   = { wood="wood", forest="wood",
 landcoverLineKeys  = Set { "valley", "gorge", "ridge" }
 
 -- POI key/value pairs: based on https://github.com/openmaptiles/openmaptiles/blob/master/layers/poi/mapping.yaml
-poiTags         = { aerialway = Set { "station" },
-					amenity = Set { "arts_centre", "bank", "bar", "bbq", "bicycle_parking", "bicycle_rental", "biergarten", "bus_station", "cafe", "cinema", "clinic", "college", "community_centre", "courthouse", "dentist", "doctors", "embassy", "fast_food", "ferry_terminal", "fire_station", "food_court", "fuel", "grave_yard", "hospital", "ice_cream", "kindergarten", "library", "marketplace", "motorcycle_parking", "nightclub", "nursing_home", "parking", "pharmacy", "place_of_worship", "police", "post_box", "post_office", "prison", "pub", "public_building", "recycling", "restaurant", "school", "shelter", "swimming_pool", "taxi", "telephone", "theatre", "toilets", "townhall", "university", "veterinary", "waste_basket" },
-					barrier = Set { "bollard", "border_control", "cycle_barrier", "gate", "lift_gate", "sally_port", "stile", "toll_booth" },
-					building = Set { "dormitory" },
-					highway = Set { "bus_stop" },
-					historic = Set { "monument", "castle", "ruins" },
-					landuse = Set { "basin", "brownfield", "cemetery", "reservoir", "winter_sports" },
-					leisure = Set { "dog_park", "escape_game", "garden", "golf_course", "ice_rink", "hackerspace", "marina", "miniature_golf", "park", "pitch", "playground", "sports_centre", "stadium", "swimming_area", "swimming_pool", "water_park" },
-					railway = Set { "halt", "station", "subway_entrance", "train_station_entrance", "tram_stop" },
-					shop = Set { "accessories", "alcohol", "antiques", "art", "bag", "bakery", "beauty", "bed", "beverages", "bicycle", "books", "boutique", "butcher", "camera", "car", "car_repair", "carpet", "charity", "chemist", "chocolate", "clothes", "coffee", "computer", "confectionery", "convenience", "copyshop", "cosmetics", "deli", "delicatessen", "department_store", "doityourself", "dry_cleaning", "electronics", "erotic", "fabric", "florist", "frozen_food", "furniture", "garden_centre", "general", "gift", "greengrocer", "hairdresser", "hardware", "hearing_aids", "hifi", "ice_cream", "interior_decoration", "jewelry", "kiosk", "lamps", "laundry", "mall", "massage", "mobile_phone", "motorcycle", "music", "musical_instrument", "newsagent", "optician", "outdoor", "perfume", "perfumery", "pet", "photo", "second_hand", "shoes", "sports", "stationery", "supermarket", "tailor", "tattoo", "ticket", "tobacco", "toys", "travel_agency", "video", "video_games", "watches", "weapons", "wholesale", "wine" },
-					sport = Set { "american_football", "archery", "athletics", "australian_football", "badminton", "baseball", "basketball", "beachvolleyball", "billiards", "bmx", "boules", "bowls", "boxing", "canadian_football", "canoe", "chess", "climbing", "climbing_adventure", "cricket", "cricket_nets", "croquet", "curling", "cycling", "disc_golf", "diving", "dog_racing", "equestrian", "fatsal", "field_hockey", "free_flying", "gaelic_games", "golf", "gymnastics", "handball", "hockey", "horse_racing", "horseshoes", "ice_hockey", "ice_stock", "judo", "karting", "korfball", "long_jump", "model_aerodrome", "motocross", "motor", "multi", "netball", "orienteering", "paddle_tennis", "paintball", "paragliding", "pelota", "racquet", "rc_car", "rowing", "rugby", "rugby_league", "rugby_union", "running", "sailing", "scuba_diving", "shooting", "shooting_range", "skateboard", "skating", "skiing", "soccer", "surfing", "swimming", "table_soccer", "table_tennis", "team_handball", "tennis", "toboggan", "volleyball", "water_ski", "yoga" },
-					tourism = Set { "alpine_hut", "aquarium", "artwork", "attraction", "bed_and_breakfast", "camp_site", "caravan_site", "chalet", "gallery", "guest_house", "hostel", "hotel", "information", "motel", "museum", "picnic_site", "theme_park", "viewpoint", "zoo" },
-					waterway = Set { "dock" } }
+poiTags = { aerialway = Set { "station" },
+						amenity = Set { "arts_centre", "bank", "bar", "bbq", "bicycle_parking", "bicycle_rental", "biergarten", "cafe", "cinema", "clinic", "college", "community_centre", "courthouse", "dentist", "doctors", "embassy", "fast_food", "ferry_terminal", "fire_station", "food_court", "fuel", "grave_yard", "hospital", "ice_cream", "kindergarten", "library", "marketplace", "motorcycle_parking", "nightclub", "nursing_home", "parking", "pharmacy", "place_of_worship", "police", "post_box", "post_office", "prison", "pub", "public_building", "recycling", "restaurant", "school", "shelter", "swimming_pool", "taxi", "telephone", "theatre", "toilets", "townhall", "university", "veterinary", "waste_basket" },
+						barrier = Set { "bollard", "border_control", "cycle_barrier", "gate", "lift_gate", "sally_port", "stile", "toll_booth" },
+						building = Set { "dormitory" },
+						historic = Set { "monument", "castle", "ruins" },
+						landuse = Set { "basin", "brownfield", "cemetery", "reservoir", "winter_sports" },
+						leisure = Set { "dog_park", "escape_game", "garden", "golf_course", "ice_rink", "hackerspace", "marina", "miniature_golf", "park", "pitch", "playground", "sports_centre", "stadium", "swimming_area", "swimming_pool", "water_park" },
+						railway = Set { "subway_entrance", "train_station_entrance" },
+						shop = Set { "accessories", "alcohol", "antiques", "art", "bag", "bakery", "beauty", "bed", "beverages", "bicycle", "books", "boutique", "butcher", "camera", "car", "car_repair", "carpet", "charity", "chemist", "chocolate", "clothes", "coffee", "computer", "confectionery", "convenience", "copyshop", "cosmetics", "deli", "delicatessen", "department_store", "doityourself", "dry_cleaning", "electronics", "erotic", "fabric", "florist", "frozen_food", "furniture", "garden_centre", "general", "gift", "greengrocer", "hairdresser", "hardware", "hearing_aids", "hifi", "ice_cream", "interior_decoration", "jewelry", "kiosk", "lamps", "laundry", "mall", "massage", "mobile_phone", "motorcycle", "music", "musical_instrument", "newsagent", "optician", "outdoor", "perfume", "perfumery", "pet", "photo", "second_hand", "shoes", "sports", "stationery", "supermarket", "tailor", "tattoo", "ticket", "tobacco", "toys", "travel_agency", "video", "video_games", "watches", "weapons", "wholesale", "wine" },
+						sport = Set { "american_football", "archery", "athletics", "australian_football", "badminton", "baseball", "basketball", "beachvolleyball", "billiards", "bmx", "boules", "bowls", "boxing", "canadian_football", "canoe", "chess", "climbing", "climbing_adventure", "cricket", "cricket_nets", "croquet", "curling", "cycling", "disc_golf", "diving", "dog_racing", "equestrian", "futsal", "field_hockey", "free_flying", "gaelic_games", "golf", "gymnastics", "handball", "hockey", "horse_racing", "horseshoes", "ice_hockey", "ice_stock", "judo", "karting", "korfball", "long_jump", "model_aerodrome", "motocross", "motor", "multi", "netball", "orienteering", "paddle_tennis", "paintball", "paragliding", "pelota", "racquet", "rc_car", "rowing", "rugby", "rugby_league", "rugby_union", "running", "sailing", "scuba_diving", "shooting", "shooting_range", "skateboard", "skating", "skiing", "soccer", "surfing", "swimming", "table_soccer", "table_tennis", "team_handball", "tennis", "toboggan", "volleyball", "water_ski", "yoga" },
+						tourism = Set { "alpine_hut", "aquarium", "artwork", "attraction", "bed_and_breakfast", "camp_site", "caravan_site", "chalet", "gallery", "guest_house", "hostel", "hotel", "information", "motel", "museum", "picnic_site", "theme_park", "viewpoint", "zoo" },
+						waterway = Set { "dock" },
+						man_made = Set { "beacon" }
+				}
 
 -- POI "class" values: based on https://github.com/openmaptiles/openmaptiles/blob/master/layers/poi/poi.yaml
 poiClasses      = { townhall="town_hall", public_building="town_hall", courthouse="town_hall", community_centre="town_hall",
 					golf="golf", golf_course="golf", miniature_golf="golf",
 					fast_food="fast_food", food_court="fast_food",
 					park="park", bbq="park",
-					bus_stop="bus", bus_station="bus",
 					subway_entrance="entrance", train_station_entrance="entrance",
 					camp_site="campsite", caravan_site="campsite",
 					laundry="laundry", dry_cleaning="laundry",
@@ -320,6 +320,25 @@ poiClassRanks   = { hospital=1, railway=2, bus=3, attraction=4, harbor=5, colleg
 					school=7, stadium=8, zoo=9, town_hall=10, campsite=11, cemetery=12,
 					park=13, library=14, police=15, post=16, golf=17, shop=18, grocery=19,
 					fast_food=20, clothing_store=21, bar=22 }
+
+-- POI classification priority, such that POIs with multiple
+-- classifications __always__ use the same classification
+poiPriority = {
+    aerialway = 110,
+    amenity   = 100,
+    barrier   = 90,
+    building  = 80,
+    historic  = 70,
+    landuse   = 60,
+    leisure   = 50,
+    railway   = 40,
+    shop      = 30,
+    sport     = 20,
+		man_made  = 10,
+    tourism   = 5,
+    waterway  = 0,
+}
+
 waterClasses    = Set { "river", "riverbank", "stream", "canal", "drain", "ditch", "dock" }
 waterwayClasses = Set { "stream", "river", "canal", "drain", "ditch" }
 
@@ -815,8 +834,29 @@ end
 -- ==========================================================
 -- Common functions
 
+
+-- POI HELPERS
+-- helper to only report true if key has an none empty value.
+-- Here string.empty and only whitespace ("     ") counts as empty
+local function KeyHasValue(key)
+	local val = Find(key)
+	return val ~= nil and val:match("%S") ~= nil
+end
+
+local function POIHasNames()
+	if KeyHasValue("name") then return true end
+	if preferred_language and KeyHasValue("name:" .. preferred_language) then return true end
+	for _, lang in ipairs(additional_languages) do
+		if KeyHasValue("name:"..lang) then return true end
+	end
+	return false
+end
+
 -- Write a way centroid to POI layer
 function WritePOI(class,subclass,rank)
+	-- dont write nameless POIs
+	if not POIHasNames() then return end
+
 	local layer = "poi"
 	if rank>4 then layer="poi_detail" end
 	LayerAsCentroid(layer)
@@ -832,6 +872,10 @@ function WritePOI(class,subclass,rank)
 	local level = tonumber(Find("level"))
 	if level then
 		AttributeNumeric("level", level)
+	end
+	local sport = Find("sport")
+	if sport ~= "" then
+		Attribute("sport", sport)
 	end
 end
 
@@ -922,30 +966,49 @@ end
 
 -- Calculate POIs (typically rank 1-4 go to 'poi' z12-14, rank 5+ to 'poi_detail' z14)
 -- returns rank, class, subclass
+
 function GetPOIRank()
-	local k,list,v,class,rank
+    local bestPriority = -1
+    local bestKey, bestValue
 
-	-- Can we find the tag?
-	for k,list in pairs(poiTags) do
-		if list[Find(k)] then
-			v = Find(k)	-- k/v are the OSM tag pair
-			class = poiClasses[v] or k
-			rank  = poiClassRanks[class] or 25
-			subclassKey = poiSubClasses[v]
-			if subclassKey then
-				class = v
-				v = Find(subclassKey)
-			end
-			return rank, class, v
-		end
-	end
+    -- Find the highest-priority matching OSM tag
+    for key, list in pairs(poiTags) do
+        local value = Find(key)
 
-	-- Catch-all for shops
-	local shop = Find("shop")
-	if shop~="" then return poiClassRanks['shop'], "shop", shop end
+        if list[value] then
+            local priority = poiPriority[key] or 0
 
-	-- Nothing found
-	return nil,nil,nil
+            if priority > bestPriority then
+                bestPriority = priority
+                bestKey = key
+                bestValue = value
+            end
+        end
+    end
+
+    -- Catch-all for shops not explicitly listed in poiTags
+    local shop = Find("shop")
+    if shop ~= "" and bestKey == nil then
+        bestKey = "shop"
+        bestValue = shop
+    end
+
+    -- Nothing found
+    if bestKey == nil then
+        return nil, nil, nil
+    end
+
+    -- Resolve class and subclass as before
+    local class = poiClasses[bestValue] or bestKey
+    local rank = poiClassRanks[class] or 25
+    local subclass = poiSubClasses[bestValue]
+
+    if subclass then
+        class = bestValue
+        subclass = Find(subclass)
+    end
+
+    return rank, class, subclass or bestValue
 end
 
 function SetBuildingHeightAttributes()
