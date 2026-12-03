@@ -873,6 +873,10 @@ function WritePOI(class,subclass,rank)
 	if level then
 		AttributeNumeric("level", level)
 	end
+	local sport = Find("sport")
+	if sport ~= "" then
+		Attribute("sport", sport)
+	end
 end
 
 function SetRankFromPopulation()
