@@ -873,9 +873,21 @@ function WritePOI(class,subclass,rank)
 	if level then
 		AttributeNumeric("level", level)
 	end
+	local tourism = Find("tourism")
+	if tourism ~= "" then
+		Attribute("tourism", tourism)
+	end
 	local sport = Find("sport")
 	if sport ~= "" then
 		Attribute("sport", sport)
+	end
+	local seamark_landmark_function = Find("seamark:type")
+	if seamark_landmark_function ~= "" then
+		Attribute("seamark:landmark:function", seamark_landmark_function)
+	end
+	local seamark_type = Find("seamark:type")
+	if seamark_type ~= "" then
+		Attribute("seamark:type", seamark_type)
 	end
 end
 
